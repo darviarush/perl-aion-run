@@ -9,7 +9,7 @@ Aion::Run::RunRun - выполняет Perl-код и распечатывает
 use Aion::Format qw/trappout np/;
 use Aion::Run::RunRun;
 
-trappout { Aion::Run::RunRun->new(code => "1+2")->run } # -> np(3, caller_info => 0) . "\n"
+trappout { Aion::Run::RunRun->new(code => "1+2")->run } # -> np(3) . "\n"
 ```
 
 # DESCRIPTION

@@ -1,7 +1,7 @@
 package Aion::Run::RunRun;
 use common::sense;
 
-use Aion::Format qw/p/;
+use DDP qw//;
 
 use Aion;
 
@@ -18,7 +18,7 @@ sub run {
 	my $x = eval $self->code;
 	die if $@;
 
-	p $x, output => 'stdout', caller_info => 0;
+	DDP::p $x, output => 'stdout';
 }
 
 1;
@@ -36,7 +36,7 @@ Aion::Run::RunRun - executes Perl code and prints the result to STDOUT
 	use Aion::Format qw/trappout np/;
 	use Aion::Run::RunRun;
 	
-	trappout { Aion::Run::RunRun->new(code => "1+2")->run } # -> np(3, caller_info => 0) . "\n"
+	trappout { Aion::Run::RunRun->new(code => "1+2")->run } # -> np(3) . "\n"
 
 =head1 DESCRIPTION
 

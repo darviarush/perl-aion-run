@@ -29,10 +29,11 @@ on 'test' => sub {
 };
 
 requires 'Aion', '1.2';
+requires 'Aion::Annotation', '0.2.0';
 requires 'Aion::Carp', '1.6';
 requires 'Aion::Format', '0.1.0';
 requires 'Aion::Fs', '0.2.2';
 requires 'List::Util';
 requires 'common::sense';
-requires 'config';
+requires 'Data::Printer';
 requires 'open';
