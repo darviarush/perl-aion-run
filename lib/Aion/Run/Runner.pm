@@ -6,20 +6,20 @@ use Aion::Annotation::Reader;
 use Aion;
 
 # Список команд
-has runs => (is => 'ro?!', isa => HashRef, default => sub {
+has rubric_runs => (is => 'ro?!', isa => HashRef, default => sub {
 	my($self) = @_;
 	my %run;
 	my $reader = Aion::Annotation::Reader->new('run');
 	while (<$reader>) {
-		if($_->{annotation} !~ /^(\S+?):(\S+)[ \t]+(.+)/am) {
+		if($_->{annotation} !~ /^((\S+):([^:\s]+))[ \t]+(.+)/am) {
 			warn("Annotation error. Use #\@run <rubric>:<name> <remark>\n  $_->{annotation}\n  at $reader->{path} line $.");
 		 	next;
 		}
 
-		$run{$2} = {
-			rubric => $1,
-			name   => $2,
-			remark => $3,
+		$run{$1} = {
+			rubric => $2,
+			name   => $3,
+			remark => $4,
 			pkg    => $_->{pkg},
 			sub    => $_->{name},
 		};
@@ -27,11 +27,18 @@ has runs => (is => 'ro?!', isa => HashRef, default => sub {
 	\%run;
 });
 
+# Аналогичен rubric_runs, но ключи без рубрики, а значит – могут перекрываться
+has runs => (is => 'ro', isa => HashRef, default => sub {
+	my ($self) = @_;
+
+	+{ map { ($_->{name} => $_) } values %{$self->rubric_runs} };
+});
+
 # Запускает команду
 sub run {
     my ($self, $name, @args) = @_;
 
-    my $run = $self->runs->{$name} or die "Not found \@run `$name`!";
+    my $run = $self->runs->{$name} // $self->rubric_runs->{$name} // die "Not found \@run `$name`!";
     my ($pkg, $sub) = @$run{qw/pkg sub/};
     eval "require $pkg" or die;
 
@@ -80,6 +87,12 @@ Used in the C<act> command.
 =head2 runs
 
 Hash with commands. Loaded from a file.
+
+=head2 rubric_runs
+
+Same as C<runs>, only the keys are commands with categories.
+
+	[sort keys %{Aion::Run::Runner->rubric_runs}] # --> [qw/run:run run:runs/]
 
 =head1 SUBROUTINES
 

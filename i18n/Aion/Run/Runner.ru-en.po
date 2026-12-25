@@ -16,6 +16,9 @@ msgstr "Used in the `act` command."
 msgid "Хеш с командами. Подгружается из файла."
 msgstr "Hash with commands. Loaded from a file."
 
+msgid "То же, что и `runs`, только ключи – команды с рубриками."
+msgstr "Same as `runs`, only the keys are commands with categories."
+
 msgid "Запускает команду с именем `$name` и аргументами `@args` из списка **etc/annotation/run.ann**."
 msgstr "Runs a command with the name `$name` and the arguments `@args` from the list **etc/annotation/run.ann**."
 

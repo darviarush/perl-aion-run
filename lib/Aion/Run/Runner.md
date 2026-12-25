@@ -34,6 +34,14 @@ trappout { Aion::Run::Runner->run("run", "1+2") } # -> do { my $t = 3; p $t, ret
 
 Хеш с командами. Подгружается из файла.
 
+## rubric_runs
+
+То же, что и `runs`, только ключи – команды с рубриками.
+
+```perl
+[sort keys %{Aion::Run::Runner->rubric_runs}] # --> [qw/run:run run:runs/]
+```
+
 # SUBROUTINES
 
 ## run ($name, @args)

@@ -17,7 +17,7 @@ sub list {
 
 	my @runs = sort {
 		$a->{rubric} eq $b->{rubric}? ($a->{name} cmp $b->{name}): $a->{rubric} cmp $b->{rubric}
-	} grep { $_->{name} =~ $self->mask } values %{ Aion::Run::Runner->new->runs };
+	} grep { $_->{name} =~ $self->mask } values %{ Aion::Run::Runner->new->rubric_runs };
 	
 	my $len = max map length $_->{name}, @runs;
 
